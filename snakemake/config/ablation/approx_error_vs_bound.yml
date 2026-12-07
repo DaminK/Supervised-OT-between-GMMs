@@ -179,5 +179,6 @@ paper_exports:
       dest: "appendix/approx_error_downstream.tex"
     - source: "approx_error_bound/downstream_tuned/diag/downstream_table.tex"
       dest: "appendix/approx_error_downstream_tuned.tex"
-    - source: "approx_error_bound/faithfulness/faithfulness_table.tex"
-      dest: "map_faithfulness.tex"
+    # Appendix: the Figure 5 maps evaluated with diagonal and with exact patient distances
+    - source: "approx_error_bound/downstream/agreement_table.tex"
+      dest: "appendix/regularization_agreement.tex"

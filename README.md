@@ -78,7 +78,7 @@ the paths the paper uses.
 | Table A.1, Tables B.8-B.9, Tables C.1-C.3, Figure A.1 (a), Figure C.2, Figure C.3 (b) | `make benchmark` | `datasets_table.tex`, `appendix/complete_linkage_table.tex`, `appendix/paired_tests_all.tex`, `appendix/runtime_table.tex`, `distance_agreement*.tex`; `generated_plots/appendix/{gmm_validation,tuning,scaling}/` |
 | Table 2, Table B.10 | PILOT-GM-VAE overlay, then `scrna_baselines_table_only` | `scrna_baselines_table.tex`, `appendix/scrna_baselines_per_dataset.tex` |
 | Table B.11 | raw-cell overlay | `appendix/raw_cells_table.tex` |
-| Figure 5, Figure C.4, Table C.4 | `make ablation-approx-error` | `generated_plots/approx_error_bound/selected/`, `map_faithfulness.tex` |
+| Figure 5, Figure C.4, Table C.4 | `make ablation-approx-error` | `generated_plots/approx_error_bound/selected/`, `appendix/regularization_agreement.tex` |
 | Figure C.1, Figure C.3 (a, c) | `make ablation-hyperparameters`, then `supp_hyperparameters.ipynb` | `generated_plots/hyperparameter_sensitivity/`, `generated_plots/appendix/latent_dim/` |
 | Table A.2 | GMM-sensitivity sweeps | CSVs in `generated_tables/gmm_sensitivity/` |
 | Number-of-components check (App. A.2) | component-stability overlay | `snakemake/component_stability_analysis/` |

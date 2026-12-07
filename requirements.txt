@@ -1,6 +1,6 @@
 # Versions of the environment that produced the paper results. Python 3.11 (reference: 3.11.4).
 
-ggml-ot==0.10.0a1
+ggml-ot==0.10.0a2
 
 # Requirements of ggml-ot. Newer numpy, scikit-learn and torch change the results.
 --extra-index-url https://download.pytorch.org/whl/cpu

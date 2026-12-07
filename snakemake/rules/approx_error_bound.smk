@@ -387,6 +387,7 @@ rule approx_error_bound_all:
         approx_error_bound_output_path("error_bound/bound_constants.csv"),
         approx_error_bound_output_path("latent_measures"),
         approx_error_bound_output_path("downstream/downstream.csv"),
+        approx_error_bound_output_path("downstream/agreement_table.tex"),
 
 
 rule approx_error_bound_aggregate:
@@ -511,6 +512,43 @@ rule approx_error_bound_downstream:
         mem_mb=lambda w: _get_resources("plot", "mem_mb", 16000),
     script:
         "../scripts/approx_error_bound_downstream.py"
+
+
+def _approx_error_bound_variant_weight() -> float:
+    """The one nonzero regularization weight of the Figure 5 variants (for the caption)."""
+    variants = (config.get("approx_error_bound") or {}).get("variants") or {}
+    weights = {float((cfg or {}).get("train", {}).get(key, 0.0)) for cfg in variants.values() for key in ("reg", "mi_reg")}
+    weights.discard(0.0)
+    if len(weights) != 1:
+        raise ValueError(f"Figure 5 variants: expected one common regularization weight, got {sorted(weights)}")
+    return weights.pop()
+
+
+rule approx_error_bound_agreement_table:
+    """Appendix table: the Figure 5 maps (diagonal Bures term) evaluated with diagonal and with
+    exact patient distances, per initialization and regularization setup
+    (scripts/approx_error_bound_agreement_table.py)."""
+    input:
+        downstream_csvs=[
+            approx_error_bound_dataset_output_path("downstream.csv").format(dataset=ds)
+            for ds in config["datasets"]
+        ],
+    output:
+        csv=approx_error_bound_output_path("downstream/agreement.csv"),
+        table=approx_error_bound_output_path("downstream/agreement_table.tex"),
+    params:
+        inits=APPROX_ERROR_BOUND_INITS,
+        variants=_approx_error_bound_variant_headers(),
+        train=(config.get("approx_error_bound") or {}).get("train"),
+        weight=lambda wildcards: _approx_error_bound_variant_weight(),
+        n_datasets=len(config["datasets"]),
+        label="tab:regularization_agreement",
+    log:
+        approx_error_bound_output_path("downstream/approx_error_bound_agreement_table.log")
+    resources:
+        mem_mb=lambda w: _get_resources("plot", "mem_mb", 16000),
+    script:
+        "../scripts/approx_error_bound_agreement_table.py"
 
 
 rule approx_error_bound_tuned_figures:
